@@ -1,0 +1,11 @@
+# ==============================================================================
+# PESTANAS FIJADAS (pin-tabs.yazi - atajos: t p fijar/desfijar | Ctrl+Space volver a raiz)
+# ==============================================================================
+# Administrado automaticamente por pin-tabs.yazi (estilo FreeCommander).
+# Cada pestana fijada conserva su carpeta raiz original (no se sobrescribe al navegar),
+# bloquea subir por encima de esa raiz con <- / h y se restaura siempre aqui al abrir.
+#
+# Ejemplo manual (se actualiza automaticamente al usar `t p` dentro de Yazi):
+# [[fijada]]
+# ruta = "~/Downloads"
+# ==============================================================================

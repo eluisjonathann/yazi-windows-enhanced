@@ -1,0 +1,88 @@
+# ==============================================================================
+# CONFIGURACION DE COLORES DE PESTANAS (tab-colors.yazi)
+# ==============================================================================
+# Modo limpio mimetizado con la lista de carpetas del tema (por_rutas = false, por_degradado_pestanas = false):
+#   - Pestanas inactivas: fondo transparente ("reset") y texto en negrita con el color del tema (igual que las carpetas en la lista en claro y oscuro)
+#   - Pestana activa: identica a una carpeta seleccionada en la lista (fondo solido del tema + texto de contraste en negrita)
+#   - Se adapta automaticamente al modo Claro/Oscuro de Windows y a cualquier flavor elegido con T
+#   - Pestanas fijadas (t p): puntito sutil rojo (•) y nombre bloqueado a su carpeta raiz fijada
+#   - Listas de carpetas: color uniforme del tema (colorear_carpetas_madre = false)
+#
+# Recarga en caliente sin cerrar Yazi: presiona <F5>
+# ==============================================================================
+
+[modos]
+# Ambos en false = todas las pestanas usan un solo color unificado del tema activo.
+# Activa SOLO uno en true si algun dia quieres volver a colores por ruta o degradado.
+por_rutas = false
+por_degradado_pestanas = false
+
+[general]
+# Si true, en modo seleccion/visual la pestana activa conserva el color del modo
+respetar_modo = true
+
+# Valor por defecto para heredar color en subcarpetas (cada [[ruta]] tambien lo define)
+subcarpetas = true
+
+# Atenuacion de pestanas inactivas (0.52 = color de area visible pero sin robar foco)
+atenuacion_inactiva = 0.52
+
+# Regla de color de letra segun modo Claro/Oscuro de Windows
+letra_activa_oscuro = "#000000"
+letra_activa_claro = "#ffffff"
+letra_inactiva_oscuro = "#e2e8f0"
+letra_inactiva_claro = "#ffffff"
+
+# Tamano simetrico compacto para todas las pestanas
+ancho_simetrico = true
+ancho_pestana = 12
+
+# Pestana activa homogenea (identica a carpeta seleccionada en la lista, sin subrayado ni recuadro aparte)
+subrayar_activa = false
+pin_numero_activa = false
+pin_numero_neutro = true
+indicador_activa = ""
+
+# Indicador minusculo para pestanas fijadas (pin-tabs.yazi, atajo: t p)
+icono_fijada = "•"
+color_fijada = "#ff1744"
+
+# Desactivado para mantener un solo color uniforme del tema en las listas de carpetas
+colorear_carpetas_madre = false
+
+# Desactivado para no oscurecer en exceso la primera columna en modo oscuro transparente
+atenuar_columna_padre = false
+
+# ==============================================================================
+# ESCALA FIJA PARA MODO DEGRADADO (pestanas 1 a 9: verde -> amarillo -> rojo)
+# ==============================================================================
+[degradado]
+p1 = "#00c853"
+p2 = "#00e676"
+p3 = "#76ff03"
+p4 = "#c6ff00"
+p5 = "#fff000"
+p6 = "#ffc400"
+p7 = "#ff9100"
+p8 = "#ff3d00"
+p9 = "#ff0000"
+
+# ==============================================================================
+# RUTAS PERSONALIZADAS (modo por_rutas = true)
+# ==============================================================================
+# Ejemplos portables (activan color fijo cuando [modos] por_rutas = true):
+
+[[ruta]]
+ruta = "~/Downloads"
+color = "#7c8b9e"
+subcarpetas = true
+
+[[ruta]]
+ruta = "~/Documents"
+color = "#00f0ff"
+subcarpetas = true
+
+[[ruta]]
+ruta = "~/Projects"
+color = "#ff6600"
+subcarpetas = true

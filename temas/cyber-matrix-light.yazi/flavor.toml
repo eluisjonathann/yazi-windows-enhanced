@@ -1,0 +1,162 @@
+# : Cyber Matrix Light - Yazi Flavor {{{
+# Verde Terminal Neon y Cian Cibernetico con Mimetizacion Automatica
+
+[mgr]
+cwd = { fg = "cyan", bold = true }
+
+# Find
+find_keyword  = { fg = "black", bg = "green", bold = true, italic = true, underline = true }
+find_position = { fg = "cyan", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { fg = "cyan", italic = true }
+
+# Marker
+marker_copied   = { fg = "green", bg = "green" }
+marker_cut      = { fg = "red", bg = "red" }
+marker_marked   = { fg = "cyan", bg = "cyan" }
+marker_selected = { fg = "yellow", bg = "yellow" }
+
+# Count
+count_copied   = { fg = "black", bg = "green", bold = true }
+count_cut      = { fg = "black", bg = "red", bold = true }
+count_selected = { fg = "black", bg = "cyan", bold = true }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "cyan" }
+
+[tabs]
+active   = { fg = "black", bg = "green", bold = true }
+inactive = { fg = "green" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "black", bg = "green", bold = true }
+normal_alt  = { fg = "green", bg = "brightblack" }
+
+select_main = { fg = "black", bg = "cyan", bold = true }
+select_alt  = { fg = "cyan", bg = "brightblack" }
+
+unset_main  = { fg = "black", bg = "yellow", bold = true }
+unset_alt   = { fg = "yellow", bg = "brightblack" }
+
+[indicator]
+parent  = { reversed = true, bold = true }
+current = { reversed = true, bold = true }
+preview = { underline = true, bold = true }
+
+[status]
+overall   = { fg = "green" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Progress
+progress_label  = { bold = true }
+progress_normal = { fg = "green", bg = "black" }
+progress_error  = { fg = "yellow", bg = "red" }
+
+# Permissions
+perm_sep   = { fg = "brightblack" }
+perm_type  = { fg = "green", bold = true }
+perm_read  = { fg = "yellow" }
+perm_write = { fg = "red" }
+perm_exec  = { fg = "cyan", bold = true }
+
+[pick]
+border   = { fg = "cyan" }
+active   = { fg = "green", bold = true }
+inactive = {}
+
+[input]
+border   = { fg = "cyan" }
+title    = { fg = "green", bold = true }
+value    = {}
+selected = { reversed = true }
+
+[cmp]
+border   = { fg = "cyan" }
+active   = { fg = "black", bg = "green", bold = true }
+inactive = {}
+
+[tasks]
+border  = { fg = "cyan" }
+title   = { fg = "green", bold = true }
+hovered = { fg = "cyan", underline = true, bold = true }
+
+[confirm]
+border     = { fg = "cyan" }
+title      = { fg = "green", bold = true }
+body       = {}
+list       = { fg = "green" }
+btn_yes    = { fg = "black", bg = "green", bold = true }
+btn_no     = { fg = "red", bold = true }
+
+[which]
+cols            = 3
+mask            = { bg = "black" }
+cand            = { fg = "green", bold = true }
+rest            = { fg = "cyan" }
+desc            = { fg = "yellow" }
+separator       = "  "
+separator_style = { fg = "brightblack" }
+
+[help]
+on      = { fg = "green", bold = true }
+run     = { fg = "cyan" }
+desc    = {}
+hovered = { reversed = true, bold = true }
+footer  = { fg = "black", bg = "green", bold = true }
+
+[spot]
+border   = { fg = "cyan" }
+title    = { fg = "green", bold = true }
+tbl_col  = { fg = "green", bold = true }
+tbl_cell = { fg = "cyan" }
+
+[notify]
+title_info  = { fg = "green", bold = true }
+title_warn  = { fg = "yellow", bold = true }
+title_error = { fg = "red", bold = true }
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+	# Accesos Directos (Cian Cibernetico)
+	{ url = "*.{lnk,LNK,url,URL}", fg = "cyan", italic = true },
+
+	# Estados Especiales
+	{ url = "*", is = "orphan", fg = "red", crossed = true },
+	{ url = "*/", is = "orphan", fg = "red", crossed = true },
+	{ url = "*", is = "exec", fg = "green", bold = true },
+	{ url = "*", is = "dummy", bg = "red" },
+	{ url = "*/", is = "dummy", bg = "red" },
+
+	# Carpetas: Verde Terminal en Negrita
+	{ url = "*/", fg = "green", bold = true },
+
+	# Fallback de archivos: hereda el color del terminal para mimetizacion perfecta en claro y oscuro
+	{ url = "*" },
+]
+
+# : }}}
+
+# : Icons {{{
+
+[icon]
+# Iconos personalizados centralizados en theme.toml (evita duplicacion entre temas).
+# Aqui solo se conservan las condiciones de color base propias de este flavor.
+
+prepend_conds = [
+	{ if = "orphan", text = "", fg = "red" },
+	{ if = "link & dir", text = "", fg = "cyan" },
+	{ if = "link", text = "", fg = "cyan" },
+	{ if = "dir & hovered", text = "", fg = "cyan" },
+	{ if = "dir", text = "", fg = "green" },
+	{ if = "exec", text = "", fg = "green" },
+	{ if = "!dir", text = "" },
+]
+
+# : }}}

@@ -1,0 +1,163 @@
+# : Tokyo Hacker Dark - Yazi Flavor {{{
+# Azul Puro Electrico y Verde Hacker Extremo con Mimetizacion Automatica
+
+[mgr]
+cwd = { fg = "blue", bold = true }
+
+# Find
+find_keyword  = { fg = "green", bg = "black", bold = true, italic = true, underline = true }
+find_position = { fg = "blue", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { fg = "blue", italic = true }
+
+# Marker
+marker_copied   = { fg = "green", bg = "green" }
+marker_cut      = { fg = "red", bg = "red" }
+marker_marked   = { fg = "blue", bg = "blue" }
+marker_selected = { fg = "yellow", bg = "yellow" }
+
+# Count
+count_copied   = { fg = "black", bg = "green", bold = true }
+count_cut      = { fg = "white", bg = "red", bold = true }
+count_selected = { fg = "white", bg = "blue", bold = true }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "blue" }
+
+[tabs]
+active   = { fg = "white", bg = "blue", bold = true }
+inactive = { fg = "blue" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "white", bg = "blue", bold = true }
+normal_alt  = { fg = "blue", bg = "brightblack" }
+
+select_main = { fg = "white", bg = "magenta", bold = true }
+select_alt  = { fg = "magenta", bg = "brightblack" }
+
+unset_main  = { fg = "black", bg = "green", bold = true }
+unset_alt   = { fg = "green", bg = "brightblack" }
+
+[indicator]
+parent  = { reversed = true, bold = true }
+current = { reversed = true, bold = true }
+preview = { underline = true, bold = true }
+
+[status]
+overall   = { fg = "blue" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Progress
+progress_label  = { bold = true }
+progress_normal = { fg = "green", bg = "black" }
+progress_error  = { fg = "yellow", bg = "red" }
+
+# Permissions
+perm_sep   = { fg = "brightblack" }
+perm_type  = { fg = "blue", bold = true }
+perm_read  = { fg = "yellow" }
+perm_write = { fg = "red" }
+perm_exec  = { fg = "green", bold = true }
+
+[pick]
+border   = { fg = "blue" }
+active   = { fg = "green", bold = true }
+inactive = {}
+
+[input]
+border   = { fg = "blue" }
+title    = { fg = "blue", bold = true }
+value    = {}
+selected = { reversed = true }
+
+[cmp]
+border   = { fg = "blue" }
+active   = { fg = "white", bg = "blue", bold = true }
+inactive = {}
+
+[tasks]
+border  = { fg = "blue" }
+title   = { fg = "blue", bold = true }
+hovered = { fg = "green", underline = true, bold = true }
+
+[confirm]
+border     = { fg = "blue" }
+title      = { fg = "blue", bold = true }
+body       = {}
+list       = { fg = "blue" }
+btn_yes    = { fg = "black", bg = "green", bold = true }
+btn_no     = { fg = "red", bold = true }
+
+[which]
+cols            = 3
+mask            = { bg = "black" }
+cand            = { fg = "green", bold = true }
+rest            = { fg = "blue" }
+desc            = { fg = "magenta" }
+separator       = "  "
+separator_style = { fg = "brightblack" }
+
+[help]
+on      = { fg = "green", bold = true }
+run     = { fg = "blue" }
+desc    = {}
+hovered = { reversed = true, bold = true }
+footer  = { fg = "white", bg = "blue", bold = true }
+
+[spot]
+border   = { fg = "blue" }
+title    = { fg = "blue", bold = true }
+tbl_col  = { fg = "green", bold = true }
+tbl_cell = { fg = "magenta" }
+
+[notify]
+title_info  = { fg = "green", bold = true }
+title_warn  = { fg = "yellow", bold = true }
+title_error = { fg = "red", bold = true }
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+	# Accesos Directos (Azul Puro)
+	{ url = "*.{lnk,LNK,url,URL}", fg = "blue", italic = true },
+
+
+	# Estados Especiales
+	{ url = "*", is = "orphan", fg = "red", crossed = true },
+	{ url = "*/", is = "orphan", fg = "red", crossed = true },
+	{ url = "*", is = "exec", fg = "green", bold = true },
+	{ url = "*", is = "dummy", bg = "red" },
+	{ url = "*/", is = "dummy", bg = "red" },
+
+	# Carpetas: Azul Puro en Negrita
+	{ url = "*/", fg = "blue", bold = true },
+
+	# Fallback de archivos: hereda el color del terminal para mimetizacion perfecta en claro y oscuro
+	{ url = "*" },
+]
+
+# : }}}
+
+# : Icons {{{
+
+[icon]
+# Iconos personalizados centralizados en theme.toml (evita duplicacion entre temas).
+# Aqui solo se conservan las condiciones de color base propias de este flavor.
+
+prepend_conds = [
+	{ if = "orphan", text = "", fg = "red" },
+	{ if = "link & dir", text = "", fg = "blue" },
+	{ if = "link", text = "", fg = "blue" },
+	{ if = "dir & hovered", text = "", fg = "green" },
+	{ if = "dir", text = "", fg = "blue" },
+	{ if = "exec", text = "", fg = "green" },
+	{ if = "!dir", text = "" },
+]
+
+# : }}}

@@ -1,0 +1,96 @@
+# ==============================================================================
+# CONFIGURACION DE PROGRAMAS PARA "ABRIR CON..." (Tecla O - open-with.yazi)
+# ==============================================================================
+# Organizado por categorias. La opcion 1 SIEMPRE es "Aplicacion predeterminada
+# (Windows)". Si presionas O sobre una carpeta, el plugin la ignora de forma
+# segura (solo aplica a archivos).
+#
+# Formato por categoria:
+#   [categoria]
+#   extensiones = "(ext1, ext2, ext3)"
+#   programas = [
+#       "Nombre visible | C:/ruta/al/programa.exe",
+#       "Micro (Terminal) | terminal:micro",
+#   ]
+#
+# Nota: si omites "Nombre | ", se usa automaticamente el nombre del .exe.
+#       Los programas cuya ruta no exista en el PC se ocultan automaticamente.
+# ==============================================================================
+
+[video]
+extensiones = "(mp4, mkv, webm, avi, mov, wmv, flv, m4v, mpg, mpeg, ts, 3gp, ogv)"
+programas = [
+	"VLC Media Player | C:/Program Files/VideoLAN/VLC/vlc.exe",
+	"Brave | C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",
+	"Google Chrome | C:/Program Files/Google/Chrome/Application/chrome.exe",
+	"Microsoft Edge | C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+]
+
+[audio]
+extensiones = "(mp3, flac, wav, m4a, aac, opus, ogg, oga, wma, alac, aiff, mid, midi)"
+programas = [
+	"foobar2000 | C:/Program Files/foobar2000/foobar2000.exe",
+	"VLC Media Player | C:/Program Files/VideoLAN/VLC/vlc.exe",
+	"Audacity | C:/Program Files/Audacity/Audacity.exe",
+	"AIMP | C:/Program Files/AIMP/AIMP.exe",
+]
+
+[pdf]
+extensiones = "(pdf, epub, djvu, xps, cbr, cbz)"
+programas = [
+	"SumatraPDF | %LOCALAPPDATA%/SumatraPDF/SumatraPDF.exe",
+	"Microsoft Edge | C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+	"Brave | C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",
+	"Google Chrome | C:/Program Files/Google/Chrome/Application/chrome.exe",
+]
+
+[word]
+extensiones = "(doc, docx, docm, odt, rtf)"
+programas = [
+	"Microsoft Word | C:/Program Files/Microsoft Office/root/Office16/WINWORD.EXE",
+	"Notepad++ | C:/Program Files/Notepad++/notepad++.exe",
+]
+
+[excel]
+extensiones = "(xls, xlsx, xlsm, xlsb, ods, csv, tsv)"
+programas = [
+	"Microsoft Excel | C:/Program Files/Microsoft Office/root/Office16/EXCEL.EXE",
+	"VS Code | %LOCALAPPDATA%/Programs/Microsoft VS Code/Code.exe",
+	"Notepad++ | C:/Program Files/Notepad++/notepad++.exe",
+]
+
+[powerpoint]
+extensiones = "(ppt, pptx, pptm, potx, odp)"
+programas = [
+	"Microsoft PowerPoint | C:/Program Files/Microsoft Office/root/Office16/POWERPNT.EXE",
+]
+
+[imagen]
+extensiones = "(png, jpg, jpeg, webp, avif, gif, bmp, ico, tif, tiff, svg)"
+programas = [
+	"IrfanView | C:/Program Files/IrfanView/i_view64.exe",
+	"Brave | C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",
+	"Microsoft Edge | C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+]
+
+[texto_codigo]
+extensiones = "(md, markdown, mdx, txt, log, lua, py, pyw, ps1, psm1, cmd, bat, ahk, sh, bash, js, ts, jsx, tsx, html, css, json, jsonl, toml, yaml, yml, ini, conf, env, xml, sql, c, cpp, h, cs, rs, go, r, rmd, do, tex, bib, qmd)"
+programas = [
+	"VS Code | %LOCALAPPDATA%/Programs/Microsoft VS Code/Code.exe",
+	"Notepad++ | C:/Program Files/Notepad++/notepad++.exe",
+	"Micro (Terminal) | terminal:micro",
+]
+
+[comprimido]
+extensiones = "(zip, rar, 7z, tar, gz, xz, bz2, zst, iso)"
+programas = [
+	"WinRAR | C:/Program Files/WinRAR/WinRAR.exe",
+]
+
+[otros]
+extensiones = "(*)"
+programas = [
+	"Notepad++ | C:/Program Files/Notepad++/notepad++.exe",
+	"VS Code | %LOCALAPPDATA%/Programs/Microsoft VS Code/Code.exe",
+	"Micro (Terminal) | terminal:micro",
+]

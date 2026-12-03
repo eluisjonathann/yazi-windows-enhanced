@@ -1,0 +1,303 @@
+# ==============================================================================
+# SELECTOR DE TEMA ACTIVO POR MODO DE WINDOWS (FLAVORS)
+# ==============================================================================
+# Yazi selecciona automaticamente `dark` cuando Windows esta en modo oscuro y
+# `light` cuando Windows esta en modo claro.
+# Sincronizacion bidireccional: puedes editar `dark` / `light` aqui a mano o
+# usar la tecla `T` (theme-picker.yazi), que actualiza el modo activo actual
+# conservando intacto el tema del modo opuesto.
+#
+# Todas las paletas de colores y bordes viven aisladas dentro de cada carpeta:
+#   %APPDATA%\yazi\config\flavors\<nombre>.yazi\flavor.toml
+#
+# Para cambiar de tema completo (incluyendo barra yatline y vista de arbol eza),
+# unicamente cambia el nombre aqui abajo:
+#
+# 1. Tokyo Hacker (Azul Electrico):
+#      dark  = "tokyo-hacker-dark"
+#      light = "tokyo-hacker-light"
+#
+# 2. Cyber Matrix (Verde Terminal & Cian Cibernetico):
+#      dark  = "cyber-matrix-dark"
+#      light = "cyber-matrix-light"
+#
+# 3. Otros temas disponibles en flavors/:
+#      "catppuccin-mocha", "catppuccin-latte", "catppuccin-macchiato",
+#      "catppuccin-frappe", "dracula", "gruvbox-dark",
+#      "kanagawa-dragon", "kanagawa-paper", "tokyo-night"
+# ==============================================================================
+
+[flavor]
+dark = "tokyo-hacker-dark"
+light = "tokyo-hacker-light"
+
+#[flavor]
+#dark = "cyber-matrix-dark"
+#light = "cyber-matrix-light"
+
+# ==============================================================================
+# ICONOS CENTRALIZADOS (APLICAN A TODOS LOS TEMAS / FLAVORS)
+# ==============================================================================
+# Cualquier cambio aqui se refleja automaticamente en Tokyo Hacker, Cyber Matrix,
+# Catppuccin, Kanagawa, Dracula, etc. sin duplicar configuracion por tema.
+# Las reglas sin `fg` heredan automaticamente el color del tema activo.
+# ==============================================================================
+
+[icon]
+
+prepend_globs = [
+	{ url = "*.lnk", text = "" },
+	{ url = "*.LNK", text = "" },
+	{ url = "*.info.md", text = "", fg = "green" },
+	{ url = ".info.md", text = "", fg = "green" },
+	{ url = "**/.info.md", text = "", fg = "green" },
+	{ url = "**/.agents", text = "󰚩", fg = "green" },
+	{ url = "**/.agents/*", text = "󰚩", fg = "green" },
+	{ url = "**/1-ciclo-actual/proyectos", text = "", fg = "green" },
+]
+
+prepend_files = [
+	{ name = ".info.md", text = "", fg = "green" },
+	{ name = "RULES.md", text = "󰿨", fg = "blue" },
+	{ name = "SUMMARY.md", text = "󰈙", fg = "green" },
+	{ name = "APRENDIZAJE.md", text = "󰧑", fg = "magenta" },
+	{ name = "SKILL.md", text = "󰚩", fg = "blue" },
+	{ name = "README.md", text = "󰂺" },
+	{ name = "LICENSE", text = "󰿨" },
+	{ name = "LICENCIA", text = "󰿨" },
+	{ name = "init.lua", text = "" },
+	{ name = "yazi.toml", text = "󰇥" },
+	{ name = "keymap.toml", text = "", fg = "green" },
+	{ name = "theme.toml", text = "" },
+	{ name = "package.toml", text = "󰏗" },
+	{ name = "colores-pestanas.toml", text = "", fg = "magenta" },
+	{ name = "orden-carpetas.toml", text = "󰒺", fg = "cyan" },
+	{ name = "programas-abrir.toml", text = "󰏌", fg = "green" },
+	{ name = ".gitignore", text = "", fg = "red" },
+	{ name = ".gitkeep", text = "" },
+	{ name = ".env", text = "", fg = "green" },
+]
+
+prepend_dirs = [
+	# --- Memoria Operativa & Entorno de Sistema ---
+	{ name = ".agents", text = "󰚩", fg = "green" },
+	{ name = ".backups", text = "󰁯" },
+	{ name = ".config", text = "" },
+	{ name = ".obsidian", text = "󰠮", fg = "magenta" },
+	{ name = ".vscode", text = "" },
+	{ name = ".venv", text = "", fg = "green" },
+	{ name = "venv", text = "", fg = "green" },
+	{ name = "node_modules", text = "", fg = "brightblack" },
+
+	# --- Nucleo Personal & Proyectos ---
+	{ name = "proyectos", text = "󰉋" },
+	{ name = "projects", text = "󰉋" },
+	{ name = "negocios", text = "󰉋" },
+	{ name = "carrera", text = "󰉋" },
+	{ name = "desarrollo", text = "", fg = "green" },
+	{ name = "ocio", text = "󰉋" },
+	{ name = "personal", text = "󰉋" },
+	{ name = "estudios", text = "󰑴" },
+	{ name = "scripts", text = "", fg = "green" },
+	{ name = "documentacion", text = "" },
+	{ name = "docs", text = "" },
+	{ name = "lectura", text = "" },
+	{ name = "reading", text = "" },
+	{ name = "config", text = "" },
+	{ name = "plugins", text = "󰐱", fg = "magenta" },
+	{ name = "flavors", text = "" },
+	{ name = "inbox", text = "", fg = "red" },
+	{ name = "drive", text = "󰊶", fg = "green" },
+	{ name = "nube", text = "󰊶", fg = "green" },
+	{ name = "base", text = "󰋊" },
+	{ name = "locales", text = "󰋊" },
+	{ name = "access", text = "" },
+	{ name = "acceso", text = "" },
+	{ name = "trash", text = "", fg = "red" },
+	{ name = "papelera", text = "", fg = "red" },
+
+	# --- Universidad & Temas Academicos ---
+	{ name = "universidad", text = "󰑴" },
+	{ name = "1-ciclo-actual", text = "󰑴" },
+	{ name = "cursos", text = "󰑴" },
+	{ name = "study", text = "󰑴" },
+	{ name = "tesis", text = "󰑴" },
+	{ name = "economia", text = "", fg = "green" },
+	{ name = "excel", text = "󰈛", fg = "green" },
+	{ name = "datos", text = "" },
+	{ name = "data", text = "" },
+	{ name = "codigo", text = "", fg = "green" },
+	{ name = "src", text = "", fg = "green" },
+	{ name = "minera", text = "󰢷" },
+	{ name = "politica", text = "󰯷" },
+	{ name = "comport", text = "󰆼" },
+	{ name = "regional", text = "󰍎" },
+	{ name = "trabajo-investigacion", text = "󰠮" },
+	{ name = "datos-y-evidencia", text = "󰆼" },
+	{ name = "documento-oficial", text = "" },
+	{ name = "fuentes", text = "󱉟" },
+	{ name = "apuntes", text = "󰠮" },
+	{ name = "recursos", text = "" },
+	{ name = "z-otros", text = "󰉋" },
+
+	# --- Multimedia & Sistema ---
+	{ name = "musica", text = "", fg = "magenta" },
+	{ name = "music", text = "", fg = "magenta" },
+	{ name = "produccion-musical", text = "󰎆", fg = "magenta" },
+	{ name = "gestion-personal", text = "󰉋" },
+	{ name = "sintesis-literatura", text = "󱉟" },
+	{ name = "videos", text = "", fg = "magenta" },
+	{ name = "imagenes", text = "" },
+	{ name = "fotos", text = "" },
+	{ name = "fondos", text = "", fg = "magenta" },
+	{ name = "wallpapers", text = "", fg = "magenta" },
+	{ name = "descargas", text = "" },
+	{ name = "downloads", text = "" },
+	{ name = "escritorio", text = "" },
+	{ name = "desktop", text = "" },
+	{ name = "documentos", text = "" },
+	{ name = "documents", text = "" },
+]
+
+prepend_exts = [
+	# Accesos Directos
+	{ name = "lnk", text = "" },
+	{ name = "LNK", text = "" },
+	{ name = "url", text = "" },
+
+	# Documentos y Ofimatica
+	{ name = "pdf", text = "", fg = "red" },
+	{ name = "doc", text = "󰈬", fg = "blue" },
+	{ name = "docx", text = "󰈬", fg = "blue" },
+	{ name = "docm", text = "󰈬", fg = "blue" },
+	{ name = "odt", text = "󰈬", fg = "blue" },
+	{ name = "rtf", text = "󰈙" },
+	{ name = "xls", text = "󰈛", fg = "green" },
+	{ name = "xlsx", text = "󰈛", fg = "green" },
+	{ name = "xlsm", text = "󰈛", fg = "green" },
+	{ name = "xlsb", text = "󰈛", fg = "green" },
+	{ name = "ods", text = "󰈛", fg = "green" },
+	{ name = "ppt", text = "󰈧", fg = "yellow" },
+	{ name = "pptx", text = "󰈧", fg = "yellow" },
+	{ name = "potx", text = "󰈧", fg = "yellow" },
+	{ name = "pptm", text = "󰈧", fg = "yellow" },
+	{ name = "odp", text = "󰈧", fg = "yellow" },
+	{ name = "md", text = "" },
+	{ name = "markdown", text = "" },
+	{ name = "mdx", text = "" },
+	{ name = "qmd", text = "󰆼" },
+	{ name = "txt", text = "󰈙" },
+	{ name = "log", text = "󰌱" },
+	{ name = "epub", text = "" },
+	{ name = "mobi", text = "" },
+	{ name = "azw3", text = "" },
+	{ name = "cbr", text = "󰂺", fg = "magenta" },
+	{ name = "cbz", text = "󰂺", fg = "magenta" },
+	{ name = "tex", text = "", fg = "green" },
+	{ name = "bib", text = "󱉟" },
+
+	# Ciencia de Datos, Econometria & Bases de Datos
+	{ name = "csv", text = "", fg = "green" },
+	{ name = "tsv", text = "", fg = "green" },
+	{ name = "parquet", text = "󰆼" },
+	{ name = "feather", text = "󰆼" },
+	{ name = "sql", text = "" },
+	{ name = "db", text = "" },
+	{ name = "sqlite", text = "" },
+	{ name = "sqlite3", text = "" },
+	{ name = "duckdb", text = "", fg = "green" },
+	{ name = "ydb", text = "", fg = "green" },
+	{ name = "do", text = "" },
+	{ name = "dta", text = "", fg = "green" },
+	{ name = "ado", text = "" },
+	{ name = "sav", text = "", fg = "magenta" },
+	{ name = "r", text = "󰟔" },
+	{ name = "R", text = "󰟔" },
+	{ name = "rmd", text = "󰟔" },
+	{ name = "rds", text = "󰟔", fg = "green" },
+	{ name = "rdata", text = "󰟔", fg = "green" },
+	{ name = "jl", text = "", fg = "magenta" },
+	{ name = "ipynb", text = "", fg = "yellow" },
+
+	# Scripts, Terminales & Codigo
+	{ name = "ps1", text = "󰨊", fg = "green" },
+	{ name = "psm1", text = "󰨊", fg = "green" },
+	{ name = "psd1", text = "󰨊", fg = "green" },
+	{ name = "cmd", text = "", fg = "green" },
+	{ name = "bat", text = "", fg = "green" },
+	{ name = "ahk", text = "", fg = "green" },
+	{ name = "sh", text = "", fg = "green" },
+	{ name = "bash", text = "", fg = "green" },
+	{ name = "zsh", text = "", fg = "green" },
+	{ name = "py", text = "", fg = "green" },
+	{ name = "pyw", text = "", fg = "green" },
+	{ name = "lua", text = "" },
+	{ name = "rs", text = "", fg = "yellow" },
+	{ name = "go", text = "" },
+	{ name = "c", text = "" },
+	{ name = "cpp", text = "" },
+	{ name = "h", text = "", fg = "magenta" },
+	{ name = "cs", text = "󰌛", fg = "magenta" },
+	{ name = "js", text = "", fg = "yellow" },
+	{ name = "ts", text = "" },
+	{ name = "html", text = "", fg = "yellow" },
+	{ name = "css", text = "" },
+	{ name = "json", text = "", fg = "yellow" },
+	{ name = "jsonl", text = "" },
+	{ name = "toml", text = "" },
+	{ name = "yaml", text = "", fg = "magenta" },
+	{ name = "yml", text = "", fg = "magenta" },
+	{ name = "ini", text = "" },
+	{ name = "conf", text = "" },
+	{ name = "env", text = "", fg = "green" },
+
+	# Imagenes
+	{ name = "png", text = "", fg = "magenta" },
+	{ name = "jpg", text = "" },
+	{ name = "jpeg", text = "" },
+	{ name = "webp", text = "" },
+	{ name = "avif", text = "", fg = "green" },
+	{ name = "gif", text = "󰵸", fg = "green" },
+	{ name = "svg", text = "󰜡" },
+	{ name = "ico", text = "" },
+	{ name = "bmp", text = "" },
+	{ name = "psd", text = "" },
+	{ name = "ai", text = "", fg = "yellow" },
+
+	# Video y Audio
+	{ name = "mp4", text = "", fg = "magenta" },
+	{ name = "mkv", text = "", fg = "magenta" },
+	{ name = "webm", text = "", fg = "magenta" },
+	{ name = "avi", text = "", fg = "magenta" },
+	{ name = "mov", text = "", fg = "magenta" },
+	{ name = "flv", text = "", fg = "magenta" },
+	{ name = "wmv", text = "", fg = "magenta" },
+	{ name = "srt", text = "󰨖" },
+	{ name = "vtt", text = "󰨖" },
+	{ name = "mp3", text = "", fg = "magenta" },
+	{ name = "m4a", text = "", fg = "magenta" },
+	{ name = "aac", text = "", fg = "magenta" },
+	{ name = "wav", text = "", fg = "magenta" },
+	{ name = "flac", text = "", fg = "magenta" },
+	{ name = "opus", text = "", fg = "magenta" },
+	{ name = "ogg", text = "", fg = "magenta" },
+	{ name = "oga", text = "", fg = "magenta" },
+	{ name = "wma", text = "", fg = "magenta" },
+	{ name = "alac", text = "", fg = "magenta" },
+	{ name = "aiff", text = "", fg = "magenta" },
+	{ name = "aup3", text = "" },
+	{ name = "aup", text = "" },
+
+	# Comprimidos y Ejecutables
+	{ name = "zip", text = "", fg = "yellow" },
+	{ name = "rar", text = "", fg = "magenta" },
+	{ name = "7z", text = "", fg = "yellow" },
+	{ name = "tar", text = "", fg = "yellow" },
+	{ name = "gz", text = "", fg = "yellow" },
+	{ name = "xz", text = "", fg = "yellow" },
+	{ name = "zst", text = "", fg = "green" },
+	{ name = "iso", text = "" },
+	{ name = "exe", text = "", fg = "green" },
+	{ name = "msi", text = "󰏗" },
+	{ name = "dll", text = "", fg = "brightblack" },
+]

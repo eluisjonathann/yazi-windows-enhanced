@@ -1,0 +1,29 @@
+# ==============================================================================
+# CONFIGURACION DE ORDENAMIENTO AUTOMATICO POR CARPETA
+# ==============================================================================
+# Aqui puedes definir como se ordena automaticamente cada ruta especifica al
+# entrar en ella. Al salir hacia cualquier otra carpeta no listada aqui, Yazi
+# restaurara automaticamente la configuracion de [por_defecto].
+#
+# Valores validos para `orden`:
+#   - "natural"      (Orden natural por nombre)
+#   - "mtime"        (Fecha de modificacion)
+#   - "btime"        (Fecha de creacion)
+#   - "size"         (Tamano de archivo)
+#   - "alphabetical" (Alfabetico estricto)
+#   - "extension"    (Por extension)
+#
+# `reversa = true` muestra primero los mas recientes (en fecha) o mayores (en tamano).
+# `carpetas_primero = true` agrupa siempre las carpetas arriba.
+# ==============================================================================
+
+[por_defecto]
+orden = "natural"
+reversa = false
+carpetas_primero = true
+
+[[carpeta]]
+ruta = "~/Downloads"
+orden = "mtime"
+reversa = true
+carpetas_primero = true

@@ -1,0 +1,300 @@
+# ==============================================================================
+#                      CONFIGURACIÓN PERSONALIZADA DE YAZI KEYMAP
+# ==============================================================================
+
+# ==============================================================================
+#                        NAVEGACIÓN A DIRECTORIOS (g ...)
+# ==============================================================================
+# Personaliza estos atajos según tus carpetas frecuentes.
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "0" ]
+run  = "arrow -99999999"
+desc = "Lista: Ir al primer elemento (Inicio)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "h" ]
+run  = "cd ~/"
+desc = "Sistema: Carpeta personal (~)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "d" ]
+run  = "cd ~/Downloads"
+desc = "Sistema: Descargas"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "D" ]
+run  = "cd ~/Documents"
+desc = "Sistema: Documentos"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "e" ]
+run  = "cd ~/Desktop"
+desc = "Sistema: Escritorio"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd ~/Projects"
+desc = "Sistema: Proyectos (~/Projects)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "c" ]
+run  = "cd ~/AppData/Roaming/yazi/config"
+desc = "Yazi: Carpeta de configuración"
+
+
+# ==============================================================================
+#                      PORTAPAPELES Y SELECCIÓN (y, x, p, P)
+# ==============================================================================
+
+[[mgr.prepend_keymap]]
+on   = [ "y" ]
+run  = [ "yank", 'plugin clipboard -- --action=copy' ]
+desc = "Copiar archivos al portapapeles de Windows y hacer yank"
+
+[[mgr.prepend_keymap]]
+on   = [ "x" ]
+run  = [ "yank --cut", 'plugin clipboard -- --action=cut' ]
+desc = "Cortar archivos en Yazi y copiar al portapapeles de Windows"
+
+[[mgr.prepend_keymap]]
+on   = [ "p" ]
+run  = [ 'plugin clipboard -- --action=paste' ]
+desc = "Pegar archivos (con casilla de selección interactiva en conflictos)"
+
+[[mgr.prepend_keymap]]
+on   = [ "P" ]
+run  = [ 'plugin clipboard -- --action=jump' ]
+desc = "Ir directamente a la ruta del portapapeles (carpeta o archivo)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<Esc>" ]
+run  = [ "escape --all", "unyank", 'plugin clipboard -- --action=clear_shared' ]
+desc = "Deseleccionar, cancelar copiado (unyank) y reiniciar contador compartido"
+
+[[mgr.prepend_keymap]]
+on   = [ "+" ]
+run  = [ 'plugin lnk -- --action=create' ]
+desc = "Crear acceso directo .lnk de Windows (compatible con Google Drive)"
+
+
+# ==============================================================================
+#                        FUNCIONES Y PLUGINS (o, l, etc)
+# ==============================================================================
+
+# ----------------- APERTURA DE ENTORNOS EXTERNOS -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "O" ]
+run  = "plugin open-with"
+desc = "Abrir archivo con... (selector por categorias desde programas-abrir.toml)"
+
+[[mgr.prepend_keymap]]
+on   = [ "T" ]
+run  = "plugin theme-picker"
+desc = "Selector interactivo de temas (flavors)"
+
+[[mgr.prepend_keymap]]
+on   = [ "o", "k" ]
+run  = "plugin open-explorer"
+desc = "Abrir o enfocar pestaña en Explorador único"
+
+[[mgr.prepend_keymap]]
+on   = [ "<F12>" ]
+run  = "plugin open-tab-req"
+desc = "Abrir o enfocar pestaña solicitada desde el Explorador"
+
+[[mgr.prepend_keymap]]
+on   = [ "o", "t" ]
+run  = 'shell "wt.exe -w 0 nt -d ." --orphan'
+desc = "Abrir Windows Terminal en el directorio actual"
+
+# ----------------- NAVEGACIÓN PROPORCIONAL ADAPTATIVA (33%) -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-Down>" ]
+run  = "plugin proportional-jump -- 33 down"
+desc = "Salto proporcional inteligente 33% abajo (con frontera carpetas/archivos)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-Up>" ]
+run  = "plugin proportional-jump -- 33 up"
+desc = "Salto proporcional inteligente 33% arriba (con frontera carpetas/archivos)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-j>" ]
+run  = "plugin proportional-jump -- 33 down"
+desc = "Salto proporcional inteligente 33% abajo (Vim)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-k>" ]
+run  = "plugin proportional-jump -- 33 up"
+desc = "Salto proporcional inteligente 33% arriba (Vim)"
+
+# ----------------- EDICIÓN Y ARCHIVOS -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "a" ]
+run  = "plugin smart-create"
+desc = "Crear carpeta (sin extensión) o archivo (con extensión)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<F2>" ]
+run  = "rename --cursor=before_ext"
+desc = "Renombrar archivo o carpeta (estándar Windows)"
+
+[[mgr.prepend_keymap]]
+on   = [ "R" ]
+run  = "rename --empty=stem --cursor=start"
+desc = "Renombrar eliminando el nombre (conserva extensión)"
+
+[[mgr.prepend_keymap]]
+on   = [ "-" ]
+run  = [ 'plugin lnk -- --action=create_junction' ]
+desc = "Crear Punto de Unión NTFS (Junction Point para carpetas)"
+
+[[mgr.prepend_keymap]]
+on   = [ "o", "s" ]
+run  = "plugin what-size"
+desc = "Calcular tamaño del archivo, selección o directorio"
+
+# ----------------- APERTURA EXTERNA (EDITOR / APP PREDETERMINADA) -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-Right>" ]
+run  = "plugin lnk -- --action=open_gui"
+desc = "Abrir archivo en editor externo o aplicación predeterminada (Ctrl + Flecha Derecha)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-l>" ]
+run  = "plugin lnk -- --action=open_gui"
+desc = "Abrir archivo en editor externo o aplicación predeterminada (Ctrl + L)"
+
+# ----------------- PLUGINS INTERACTIVOS -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "l" ]
+run  = "plugin lnk -- --action=open"
+desc = "Navegar / Abrir (Terminal con Micro o acceso directo)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<Enter>" ]
+run  = "plugin lnk -- --action=open"
+desc = "Navegar / Abrir (Terminal con Micro o acceso directo)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<Right>" ]
+run  = "plugin lnk -- --action=open"
+desc = "Flecha Derecha: Navegar / Abrir (Terminal con Micro o acceso directo)"
+
+[[mgr.prepend_keymap]]
+on   = [ "h" ]
+run  = "plugin lnk -- --action=leave"
+desc = "Volver a la carpeta anterior (retorno de acceso directo .lnk)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<Left>" ]
+run  = "plugin lnk -- --action=leave"
+desc = "Flecha Izquierda: Volver a la carpeta anterior (retorno de .lnk)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-f>" ]
+run  = "plugin jump-to-char"
+desc = "Saltar a caracter (Jump to Char)"
+
+[[mgr.prepend_keymap]]
+on   = [ "f" ]
+run  = "plugin smart-filter"
+desc = "Filtrar vista en tiempo real (cuadro inferior inteligente)"
+
+[[mgr.prepend_keymap]]
+on   = [ "s" ]
+run  = "plugin content-search -- native-fd"
+desc = "Buscar archivos por nombre (fd, bloqueado en nube G:/H:)"
+
+[[mgr.prepend_keymap]]
+on   = [ "S" ]
+run  = "plugin content-search -- native-rg"
+desc = "Buscar contenido nativo en lista (rg, bloqueado en nube G:/H:)"
+
+[[mgr.prepend_keymap]]
+on   = [ "F" ]
+run  = "plugin content-search -- rga"
+desc = "Buscar dentro de PDFs, Office y texto (rga + fzf progresivo, solo disco local)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-g>" ]
+run  = "plugin content-search -- rg"
+desc = "Buscar dentro de archivos de texto/código (rg + fzf progresivo, solo disco local)"
+
+[[mgr.prepend_keymap]]
+on   = [ "M" ]
+run  = "plugin toggle-pane -- max-preview"
+desc = "Maximizar / restaurar columna de vista previa (PDF, Excel, Markdown)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<A-p>" ]
+run  = "plugin toggle-pane -- min-preview"
+desc = "Ocultar / mostrar columna de vista previa"
+
+# ----------------- GESTIÓN DE PROYECTOS Y PESTAÑAS -----------------
+
+[[mgr.prepend_keymap]]
+on   = [ "t", "t" ]
+run  = "plugin pin-tabs -- create"
+desc = "Crear nueva pestaña al final (sin desplazar pestañas fijadas)"
+
+[[mgr.prepend_keymap]]
+on   = [ "t", "p" ]
+run  = "plugin pin-tabs -- toggle"
+desc = "Fijar / desfijar raíz de la pestaña actual (estilo FreeCommander)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-Space>" ]
+run  = "plugin pin-tabs -- home"
+desc = "Volver a la carpeta raíz original de la pestaña fijada"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-c>" ]
+run  = "plugin pin-tabs -- close"
+desc = "Cerrar pestaña actual (bloqueado si está fijada con t p)"
+
+[[mgr.prepend_keymap]]
+on   = [ "<C-w>" ]
+run  = "plugin pin-tabs -- close"
+desc = "Cerrar pestaña actual (bloqueado si está fijada con t p)"
+
+[[mgr.prepend_keymap]]
+on   = ["w", "s"]
+run  = "plugin projects save"
+desc = "Guardar proyecto"
+
+[[mgr.prepend_keymap]]
+on   = ["w", "l"]
+run  = "plugin projects load"
+desc = "Cargar proyecto"
+
+
+# ==============================================================================
+#                              SISTEMA GENERAL
+# ==============================================================================
+
+[[mgr.prepend_keymap]]
+on   = [ "<F1>" ]
+run  = "plugin command-palette"
+desc = "Paleta de comandos y directorio interactivo de atajos y herramientas"
+
+[[mgr.prepend_keymap]]
+on   = [ "q" ]
+run  = "noop"
+desc = "Desactivar atajo q para evitar salir de Yazi accidentalmente"
+
+[[mgr.prepend_keymap]]
+on   = [ "<F5>" ]
+run  = "plugin auto-refresh -- hard-refresh"
+desc = "Recarga total: carpeta, métricas, pestañas y 3ra columna (vista previa)"
+
+[[mgr.prepend_keymap]]
+on   = [ "D" ]
+run  = "remove"
+desc = "Enviar a la papelera (anula borrado permanente)"

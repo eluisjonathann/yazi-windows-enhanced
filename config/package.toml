@@ -1,0 +1,88 @@
+# ==============================================================================
+# PAQUETES GESTIONADOS POR `ya pkg`
+# ==============================================================================
+# NOTA DE PROTECCION CONTRA SOBRESCRITURA:
+# Los plugins fuertemente personalizados para Windows/Cloud (`clipboard`, `git`,
+# `eza-preview`, `glow`) se mantienen deliberadamente FUERA de este archivo para
+# evitar que `ya pkg upgrade` sobrescriba tus parches locales.
+# ==============================================================================
+
+[[plugin.deps]]
+use = "pirafrank/what-size"
+rev = "c1a8cb6"
+hash = "38c0d8cdd02e7e52655e168dc07cd87"
+
+[[plugin.deps]]
+use = "boydaihungst/mediainfo"
+rev = "e079a00"
+hash = "769d75d805a0801f31430638e91ae8f6"
+
+[[plugin.deps]]
+use = "wylie102/duckdb"
+rev = "3f8c863"
+hash = "5112de4ea9ce83c9b6aa748b3fad665d"
+
+[[plugin.deps]]
+use = "MasouShizuka/projects"
+rev = "22a4006"
+hash = "be696e23f797e9c426f6e62bd7b46928"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "b9598e6"
+hash = "1e3b6c8b03dae81c3672ec9e9700b666"
+
+[[plugin.deps]]
+use = "imsi32/yatline"
+rev = "c5d4b48"
+hash = "91c9b9a3355e213b801fdb0c5fc92dc1"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-enter"
+rev = "b9598e6"
+hash = "2ede7b0f1beade8390be1b52cfed6a49"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:jump-to-char"
+rev = "b9598e6"
+hash = "6e67c36d6c25fc84cb0976aac8a3ff5"
+
+[[plugin.deps]]
+use = "reledia/hexyl"
+rev = "016a09b"
+hash = "57c25c6a44801a08fda2d4b12d855f53"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:kanagawa-paper"
+rev = "1a5f787"
+hash = "99aa06d3014798d86001c324468d497f"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:gruvbox-dark"
+rev = "1a5f787"
+hash = "99aa06d3014798d86001c324468d497f"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:dracula"
+rev = "1a5f787"
+hash = "fee9eeb8bf3ac3ed251812cbc0452bbd"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-mocha"
+rev = "1a5f787"
+hash = "5ebc8659108fcb68fe853e523115ed3c"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-frappe"
+rev = "1a5f787"
+hash = "ba354c5b402b108c336a25d5de73316b"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-latte"
+rev = "1a5f787"
+hash = "e207c84b429a7d491cb11602cb2d3b3a"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-macchiato"
+rev = "1a5f787"
+hash = "fa7b78b7965b2065c48399d47144b35e"

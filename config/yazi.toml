@@ -1,0 +1,159 @@
+[mgr]
+show_hidden = false
+sort_by = "natural"
+sort_sensitive = false
+sort_reverse = false
+sort_dir_first = true
+ratio = [2, 10, 9]
+linemode = "full-info"
+scrolloff = 5
+
+# ratio = [2, 7, 5]
+
+[preview]
+tab_size = 4
+max_width = 1000
+max_height = 1000
+
+[input]
+cursor_blink = true
+
+# Crear (respaldo nativo centrado; la tecla 'a' usa smart-create.yazi)
+create_title  = [ " 󰝰 Crear archivo: ", " 󰝰 Crear carpeta: " ]
+create_origin = "center"
+create_offset = [ 0, 0, 64, 3 ]
+
+# Filtrar (en la parte inferior para no cubrir resultados)
+filter_title  = "  Filtrar vista: "
+filter_origin = "bottom-center"
+filter_offset = [ 0, -2, 64, 3 ]
+
+# Buscar en carpeta actual (/ y ?)
+find_title  = [ "  Buscar hacia adelante: ", "  Buscar hacia atrás: " ]
+find_origin = "bottom-center"
+find_offset = [ 0, -2, 58, 3 ]
+
+# Búsqueda recursiva nativa (s / S)
+search_title  = "  Buscar ({n}): "
+search_origin = "center"
+search_offset = [ 0, 0, 62, 3 ]
+
+# Ir a ruta (cd) y comando shell
+cd_title      = " 󰉋 Ir a ruta: "
+cd_origin     = "center"
+cd_offset     = [ 0, 0, 64, 3 ]
+shell_title   = [ "  Comando (interactivo): ", "  Comando (bloqueante): " ]
+shell_origin  = "center"
+shell_offset  = [ 0, 0, 64, 3 ]
+
+[opener]
+edit = [
+    { run = 'micro %*', block = true, desc = "Micro" },
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file --app "%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe" %*', orphan = true, desc = "VS Code" },
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file --app "C:\Program Files\Notepad++\notepad++.exe" --app-arg "-nosession" %*', orphan = true, desc = "Notepad++" },
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file %*', orphan = true, desc = "Aplicación predeterminada" }
+]
+vscode = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file --app "%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe" %*', orphan = true, desc = "VS Code" }
+]
+notepad = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file --app "C:\Program Files\Notepad++\notepad++.exe" --app-arg "-nosession" %*', orphan = true, desc = "Notepad++" }
+]
+play = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file %*', orphan = true, desc = "Reproductor por defecto" }
+]
+view_pdf = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file %*', orphan = true, desc = "Visor de PDF por defecto" }
+]
+view_image = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file %*', orphan = true, desc = "Visor de imágenes por defecto" }
+]
+view_office = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file %*', orphan = true, desc = "Abrir documento de Office" }
+]
+extract = [
+    { run = 'ya pub extract --list %s', desc = "Extract here" }
+]
+run_vbs = [
+    { run = '"%APPDATA%\yazi\config\yazi-clip\yazi-clip.exe" open-file --app "wscript.exe" %*', orphan = true, desc = "Ejecutar VBScript (wscript)" }
+]
+
+[open]
+prepend_rules = [
+    # Lanzadores VBScript (.vbs)
+    { url = "*.vbs", use = "run_vbs" },
+
+    # Audio y Video
+    { mime = "video/*", use = "play" },
+    { mime = "audio/*", use = "play" },
+    
+    # Documentos y Lectura
+    { mime = "application/pdf", use = "view_pdf" },
+    { mime = "application/vnd.oasis.opendocument.*", use = "view_office" },
+    { mime = "application/vnd.openxmlformats-officedocument.*", use = "view_office" },
+    { mime = "application/msword", use = "view_office" },
+    { mime = "application/vnd.ms-excel", use = "view_office" },
+    { mime = "application/vnd.ms-powerpoint", use = "view_office" },
+    
+    # Imágenes
+    { mime = "image/*", use = "view_image" },
+    
+    # Archivos de texto, Markdown y código
+    { mime = "text/*", use = "edit" },
+    { mime = "application/json", use = "edit" },
+    { mime = "application/xml", use = "edit" },
+    { mime = "application/javascript", use = "edit" },
+    { mime = "application/x-sh", use = "edit" },
+    { mime = "application/x-bat", use = "edit" },
+    { url = "*.md", use = "edit" },
+    { url = "*.txt", use = "edit" },
+    { url = "*.log", use = "edit" },
+    { url = "*.toml", use = "edit" },
+    { url = "*.yaml", use = "edit" },
+    { url = "*.yml", use = "edit" },
+    { url = "*.json", use = "edit" },
+    { url = "*.lua", use = "edit" },
+    { url = "*.py", use = "edit" },
+    { url = "*.js", use = "edit" },
+    { url = "*.ts", use = "edit" },
+    { url = "*.css", use = "edit" },
+    { url = "*.html", use = "edit" },
+    { url = "*.csv", use = "edit" },
+    { url = "*.ps1", use = "edit" },
+    { url = "*.cmd", use = "edit" },
+    { url = "*.bat", use = "edit" },
+    { url = "*.rs", use = "edit" },
+    { url = "*.go", use = "edit" },
+    { url = "*.c", use = "edit" },
+    { url = "*.cpp", use = "edit" },
+    { url = "*.h", use = "edit" },
+    { url = "*.cs", use = "edit" },
+    { url = "*.sql", use = "edit" },
+    { url = "*.env", use = "edit" },
+    { url = "*.ini", use = "edit" },
+    { url = "*.conf", use = "edit" },
+    
+    { mime = "application/x-7z-compressed", use = "extract" }
+]
+
+[plugin]
+prepend_fetchers = [
+    { id = "git", url = "*", run = "git", group = "git" },
+    { id = "git", url = "*/", run = "git", group = "git" }
+]
+prepend_previewers = [
+    { url = "*/", run = "eza-preview" },
+    { url = "*.{lnk,LNK,url,URL}", run = "eza-preview" },
+    { url = "*.{csv,tsv,parquet,xlsx,db,duckdb}", run = "duckdb" },
+    { url = "*.{docx,odt,epub,rtf}", run = "doc-preview" },
+    { url = "*.md", run = "glow" },
+    { mime = "audio/*", run = "mediainfo" },
+    { mime = "video/*", run = "mediainfo" },
+    { mime = "application/pdf", run = "pdf-preview" },
+    { mime = "text/*", run = "code-preview" },
+    { mime = "application/{json,xml,javascript,x-sh,x-bat,x-powershell,x-yaml,toml,ini,conf}", run = "code-preview" },
+    { url = "*.{txt,py,lua,json,toml,yaml,yml,ini,conf,env,sh,ps1,bat,cmd,rs,go,c,cpp,h,cs,js,ts,html,css,sql,log}", run = "code-preview" }
+]
+append_previewers = [
+    { url = "*", run = "hexyl" }
+]
